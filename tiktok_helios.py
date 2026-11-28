@@ -178,7 +178,7 @@ def generate_frames(pipe, args, prompt, seed):
             num_frames=num_frames,
             num_inference_steps=50,
             guidance_scale=1.0 if is_distilled else 5.0,
-            generator=torch.Generator(device="cuda").manual_seed(seed),
+            generator=torch.Generator(device="cuda" if torch.cuda.is_available() else "cpu").manual_seed(seed),
             history_sizes=[16, 2, 1],
             num_latent_frames_per_chunk=9,
             keep_first_frame=True,
